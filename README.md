@@ -13,6 +13,8 @@ MAKEFUN_INPUT_DIR=/tmp/in MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 
 Without the environment overrides it uses `/input` and `/output`, as the sandbox expects.
 
+Each output row is `<count> <line>` and the file ends with a trailing newline; a case with no countable lines produces an empty output file.
+
 ## License
 
 MIT

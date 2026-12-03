@@ -14,6 +14,11 @@
 // Latin-1, so every byte round-trips unchanged. A Map (not a plain
 // object) keeps lines like "__proto__" and "constructor" honest, and
 // scanning the buffer directly avoids any chunk-boundary line splits.
+//
+// Edge cases, all deliberate: a final line with no trailing LF still
+// counts (the scan treats end-of-buffer as a line end); a file with no
+// countable lines at all yields an empty .out file, not an error; and
+// when fewer than ten distinct lines exist, all of them are printed.
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
